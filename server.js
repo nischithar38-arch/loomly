@@ -15,7 +15,12 @@ const API = process.env.ANTHROPIC_URL || "https://api.anthropic.com/v1/messages"
 const products = JSON.parse(fs.readFileSync("public/products.json", "utf8"));
 const types = { ".html": "text/html", ".json": "application/json", ".js": "text/javascript", ".css": "text/css" };
 
-function send(res, code, obj) { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); }
+function send(res, code, obj) { const status = Number.isInteger(code) && code >= 400 && code <= 599 ? code : 500;
+  res.writeHead(status, {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store"
+  });
+  res.end(JSON.stringify(obj)); }
 
 async function stylist({ occasion, who, budget }) {
   if (!GEMINI_KEY && !process.env.ANTHROPIC_API_KEY) throw Object.assign(new Error("No API key yet. Add GEMINI_API_KEY (or ANTHROPIC_API_KEY) to your .env file and restart."), { code: 400 });
