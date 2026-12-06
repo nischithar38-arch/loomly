@@ -1,0 +1,218 @@
+[
+ {
+  "id": 1,
+  "name": "Linen Kurta",
+  "cat": "Tops",
+  "price": 1290,
+  "emoji": "👚",
+  "photo": "https://loremflickr.com/400/400/indian,kurta,woman?lock=1",
+  "for": "Women"
+ },
+ {
+  "id": 2,
+  "name": "Silk Blouse",
+  "cat": "Tops",
+  "price": 1890,
+  "emoji": "👚",
+  "photo": "https://loremflickr.com/400/400/silk,blouse?lock=2",
+  "for": "Women"
+ },
+ {
+  "id": 3,
+  "name": "Printed Tee",
+  "cat": "Tops",
+  "price": 590,
+  "emoji": "👕",
+  "photo": "https://loremflickr.com/400/400/tshirt?lock=3",
+  "for": "Anyone"
+ },
+ {
+  "id": 4,
+  "name": "Oxford Shirt",
+  "cat": "Tops",
+  "price": 1490,
+  "emoji": "👔",
+  "photo": "https://loremflickr.com/400/400/men,shirt?lock=4",
+  "for": "Men"
+ },
+ {
+  "id": 5,
+  "name": "Floral Maxi Dress",
+  "cat": "Dresses",
+  "price": 2490,
+  "emoji": "👗",
+  "photo": "https://loremflickr.com/400/400/floral,maxi,dress?lock=5",
+  "for": "Women"
+ },
+ {
+  "id": 6,
+  "name": "Wrap Dress",
+  "cat": "Dresses",
+  "price": 2190,
+  "emoji": "👗",
+  "photo": "https://loremflickr.com/400/400/wrap,dress?lock=6",
+  "for": "Women"
+ },
+ {
+  "id": 7,
+  "name": "Chinos",
+  "cat": "Bottoms",
+  "price": 1590,
+  "emoji": "👖",
+  "photo": "https://loremflickr.com/400/400/chinos,pants?lock=7",
+  "for": "Men"
+ },
+ {
+  "id": 8,
+  "name": "Straight Jeans",
+  "cat": "Bottoms",
+  "price": 1790,
+  "emoji": "👖",
+  "photo": "https://loremflickr.com/400/400/jeans?lock=8",
+  "for": "Anyone"
+ },
+ {
+  "id": 9,
+  "name": "Pleated Skirt",
+  "cat": "Bottoms",
+  "price": 1190,
+  "emoji": "👗",
+  "photo": "https://loremflickr.com/400/400/pleated,skirt?lock=9",
+  "for": "Women"
+ },
+ {
+  "id": 10,
+  "name": "Linen Trousers",
+  "cat": "Bottoms",
+  "price": 1690,
+  "emoji": "👖",
+  "photo": "https://loremflickr.com/400/400/linen,trousers?lock=10",
+  "for": "Men"
+ },
+ {
+  "id": 11,
+  "name": "Nehru Jacket",
+  "cat": "Layers",
+  "price": 2890,
+  "emoji": "🧥",
+  "photo": "https://loremflickr.com/400/400/nehru,jacket?lock=11",
+  "for": "Men"
+ },
+ {
+  "id": 12,
+  "name": "Denim Jacket",
+  "cat": "Layers",
+  "price": 2390,
+  "emoji": "🧥",
+  "photo": "https://loremflickr.com/400/400/denim,jacket?lock=12",
+  "for": "Anyone"
+ },
+ {
+  "id": 13,
+  "name": "Cotton Cardigan",
+  "cat": "Layers",
+  "price": 1490,
+  "emoji": "🧶",
+  "photo": "https://loremflickr.com/400/400/cardigan?lock=13",
+  "for": "Women"
+ },
+ {
+  "id": 14,
+  "name": "Hoodie",
+  "cat": "Layers",
+  "price": 1390,
+  "emoji": "🧥",
+  "photo": "https://loremflickr.com/400/400/hoodie?lock=14",
+  "for": "Anyone"
+ },
+ {
+  "id": 15,
+  "name": "White Sneakers",
+  "cat": "Shoes",
+  "price": 2290,
+  "emoji": "👟",
+  "photo": "https://loremflickr.com/400/400/white,sneakers?lock=15",
+  "for": "Anyone"
+ },
+ {
+  "id": 16,
+  "name": "Leather Loafers",
+  "cat": "Shoes",
+  "price": 2790,
+  "emoji": "👞",
+  "photo": "https://loremflickr.com/400/400/leather,loafers?lock=16",
+  "for": "Men"
+ },
+ {
+  "id": 17,
+  "name": "Block Heels",
+  "cat": "Shoes",
+  "price": 2190,
+  "emoji": "👠",
+  "photo": "https://loremflickr.com/400/400/high,heels?lock=17",
+  "for": "Women"
+ },
+ {
+  "id": 18,
+  "name": "Kolhapuri Sandals",
+  "cat": "Shoes",
+  "price": 890,
+  "emoji": "🩴",
+  "photo": "https://loremflickr.com/400/400/sandals?lock=18",
+  "for": "Anyone"
+ },
+ {
+  "id": 19,
+  "name": "Silk Dupatta",
+  "cat": "Extras",
+  "price": 790,
+  "emoji": "🧣",
+  "photo": "https://loremflickr.com/400/400/scarf,silk?lock=19",
+  "for": "Women"
+ },
+ {
+  "id": 20,
+  "name": "Leather Belt",
+  "cat": "Extras",
+  "price": 690,
+  "emoji": "👜",
+  "photo": "https://loremflickr.com/400/400/leather,belt?lock=20",
+  "for": "Men"
+ },
+ {
+  "id": 21,
+  "name": "Tote Bag",
+  "cat": "Extras",
+  "price": 1190,
+  "emoji": "👜",
+  "photo": "https://loremflickr.com/400/400/tote,bag?lock=21",
+  "for": "Women"
+ },
+ {
+  "id": 22,
+  "name": "Sunglasses",
+  "cat": "Extras",
+  "price": 990,
+  "emoji": "🕶️",
+  "photo": "https://loremflickr.com/400/400/sunglasses?lock=22",
+  "for": "Anyone"
+ },
+ {
+  "id": 23,
+  "name": "Straw Hat",
+  "cat": "Extras",
+  "price": 590,
+  "emoji": "👒",
+  "photo": "https://loremflickr.com/400/400/straw,hat?lock=23",
+  "for": "Anyone"
+ },
+ {
+  "id": 24,
+  "name": "Silver Studs",
+  "cat": "Extras",
+  "price": 490,
+  "emoji": "💍",
+  "photo": "https://loremflickr.com/400/400/silver,earrings?lock=24",
+  "for": "Women"
+ }
+]

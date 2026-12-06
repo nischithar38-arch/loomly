@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loomly: Fashion with an AI Stylist</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1f1a17;--mute:#7a6f68;--line:#e8e0d6;--acc:#c2410c;--soft:#fdeee5}
+@media(prefers-color-scheme:dark){:root{--bg:#17130f;--card:#221c17;--ink:#f3ece4;--mute:#a79b90;--line:#3a3028;--acc:#fb923c;--soft:#33241a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font:700 24px Georgia,serif}.logo b{color:var(--acc)}#q{flex:1;max-width:340px;margin-left:auto}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}button:disabled{opacity:.5}
+input,select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+main{max-width:1050px;margin:0 auto;padding:20px}
+.ai{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:22px}
+.ai h2{margin:0 0 4px;font:700 20px Georgia,serif}.ai p{margin:0 0 12px;color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap}#occ{flex:1 1 240px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
+.mini{background:var(--card);border-radius:10px;overflow:hidden;font-size:13px;border:1px solid var(--line)}.mini div{padding:6px 8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px}.tabs button.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1;background:var(--soft);display:grid;place-items:center;font-size:56px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .t{padding:10px 12px;display:flex;flex-direction:column;gap:2px;flex:1}.card h3{margin:0;font-size:14px}.card small{color:var(--mute)}
+.card .b{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;font-weight:700}
+#cart{position:fixed;inset:0 0 0 auto;width:min(380px,100%);background:var(--card);border-left:1px solid var(--line);padding:20px;transform:translateX(100%);transition:transform .25s;z-index:20;overflow:auto}
+#cart.open{transform:none}.li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.li img,.li .e{width:46px;height:46px;border-radius:8px;object-fit:cover;background:var(--soft);display:grid;place-items:center}.li .n{flex:1;font-size:14px}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding:12px 0}.err{color:#b91c1c}
+</style></head><body>
+<header><div class="logo">Loom<b>ly</b></div><input id="q" placeholder="Search products…" aria-label="Search"><button id="cb">Cart (<span id="cc">0</span>)</button></header>
+<main>
+<section class="ai"><h2>✨ Outfit to Cart</h2><p>Tell the AI stylist where you are going. It picks an outfit from our store and fills your cart.</p>
+<div class="row"><input id="occ" placeholder="e.g. a friend's wedding in summer"><select id="who"><option>Women</option><option>Men</option><option>Anyone</option></select>
+<input id="bud" type="number" min="500" step="100" value="4000" style="width:110px" aria-label="Budget in rupees"><button class="p" id="go">Style me</button></div>
+<div id="res" aria-live="polite"></div></section>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+</main>
+<aside id="cart"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Your cart</h2><button id="cx">Close</button></div>
+<div id="items"></div><div class="tot"><span>Total</span><span id="tot">₹0</span></div>
+<button class="p" style="width:100%" id="co">Checkout (demo)</button><p id="msg" style="color:var(--mute)"></p></aside>
+<script>
+const $=s=>document.querySelector(s),inr=n=>"₹"+n.toLocaleString("en-IN");
+let P=[],cart={},cat="All",term="";
+try{cart=JSON.parse(localStorage.getItem("loomly-cart")||"{}")}catch{}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function photo(p,cls){const box=el("div",cls||"ph");const i=new Image();i.alt=p.name;i.loading="lazy";i.src=p.photo;i.onerror=()=>{box.textContent=p.emoji};box.append(i);return box}
+function tabs(){const t=$("#tabs");t.replaceChildren();["All",...new Set(P.map(p=>p.cat))].forEach(c=>{const b=el("button",c===cat?"on":"",c);b.onclick=()=>{cat=c;tabs();grid()};t.append(b)})}
+function grid(){const g=$("#grid");g.replaceChildren();
+const L=P.filter(p=>(cat==="All"||p.cat===cat)&&(p.name+p.cat+p.for).toLowerCase().includes(term));
+if(!L.length)g.append(el("p","","Nothing found."));
+L.forEach(p=>{const c=el("div","card");c.append(photo(p));const t=el("div","t");t.append(el("h3","",p.name),el("small","",p.for+" · "+p.cat));
+const b=el("div","b");b.append(el("span","",inr(p.price)));const a=el("button","",cart[p.id]?"Added ✓":"Add");a.onclick=()=>{add(p.id);grid()};b.append(a);t.append(b);c.append(t);g.append(c)})}
+function add(id,n=1){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];draw()}
+function draw(){try{localStorage.setItem("loomly-cart",JSON.stringify(cart))}catch{}
+const L=$("#items");L.replaceChildren();let t=0,n=0;
+for(const id in cart){const p=P.find(x=>x.id==id);if(!p)continue;const q=cart[id];t+=p.price*q;n+=q;
+const r=el("div","li");r.append(photo(p,"e"),el("span","n",p.name+" ×"+q+" · "+inr(p.price*q)));
+const m=el("button","","−"),pl=el("button","","+");m.onclick=()=>{add(+id,-1);grid()};pl.onclick=()=>add(+id);r.append(m,pl);L.append(r)}
+if(!n)L.append(el("p","","Your cart is empty."));$("#tot").textContent=inr(t);$("#cc").textContent=n}
+$("#cb").onclick=()=>$("#cart").classList.add("open");$("#cx").onclick=()=>$("#cart").classList.remove("open");
+$("#q").oninput=e=>{term=e.target.value.toLowerCase();grid()};
+$("#co").onclick=()=>{$("#msg").textContent=Object.keys(cart).length?"Demo only: no payment taken. Thanks for trying Loomly!":"Add something first."};
+$("#go").onclick=async()=>{const R=$("#res"),go=$("#go");go.disabled=true;R.textContent="Styling…";
+try{const r=await fetch("/api/stylist",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({occasion:$("#occ").value.trim(),who:$("#who").value,budget:+$("#bud").value})});
+const j=await r.json();if(!r.ok)throw new Error(j.error||"Failed");
+const items=j.ids.map(i=>P.find(p=>p.id===i)).filter(Boolean),sum=items.reduce((a,p)=>a+p.price,0),bud=+$("#bud").value;
+R.replaceChildren(el("p","",j.why));const pk=el("div","picks");
+items.forEach(p=>{const m=el("div","mini");m.append(photo(p),el("div","",p.name+" · "+inr(p.price)));pk.append(m)});R.append(pk);
+R.append(el("p",sum>bud?"err":"","Total "+inr(sum)+(sum>bud?" (over budget, try removing one item)":" · within budget")));
+if(j.tip)R.append(el("p","","💡 "+j.tip));
+const b=el("button","p","Add all to cart");b.onclick=()=>{items.forEach(p=>{if(!cart[p.id])add(p.id)});grid();$("#cart").classList.add("open")};R.append(b)
+}catch(e){R.textContent=e.message||"Something went wrong."}go.disabled=false};
+fetch("/products.json").then(r=>r.json()).then(d=>{P=d;tabs();grid();draw()});
+</script></body></html>
